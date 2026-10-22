@@ -1,0 +1,41 @@
+MODEL:
+  TYPE: medsam
+  PATH: ./sam_weights/medsam_vit_b.pth
+  N_CLASSES: 3
+
+DATASET:
+  NAME: refuge
+  PATH: ./data/REFUGE2
+  # Overlap of the box prompts with the tight boxes; < 1.0 simulates loose human annotations.
+  BBOX_IOU:
+    TRAIN: 1.0
+    VAL: 0.75
+    TEST: 0.75
+
+DEVICE: cuda
+
+TRAIN_SETUP:
+  EXPERIMENTS_DIR: ./experiments/refuge
+  LEARNING_RATE: 0.0001
+  WEIGHT_DECAY: 0.0
+  BATCH_SIZE: 16
+  EPOCHS: 30
+  VALID_EVERY: 1
+  SHOW_PRED: True
+  SEED: 0
+  CONSTRAINTS:
+    - scribbles
+    - bboxes
+    - background
+    - neighbours
+    - filling
+    - superpixel_border
+    - corner
+
+TEST_SETUP:
+  SPLIT: test
+  BATCH_SIZE: 1
+
+PREDICT:
+  SPLIT: train
+  OUTPUT_DIR: ./predictions/refuge_train

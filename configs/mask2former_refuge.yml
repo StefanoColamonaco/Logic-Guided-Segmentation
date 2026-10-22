@@ -1,0 +1,22 @@
+MODEL:
+  NAME: facebook/mask2former-swin-large-coco-instance
+  N_CLASSES: 3
+
+DATASET:
+  NAME: refuge
+  ROOT: ./data/REFUGE2
+  SPLIT: train
+  MASK_ROOT: ./predictions/refuge_train
+
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 20
+  LR: 0.0001
+  BACKBONE_LR_MULT: 0.5
+  WEIGHT_DECAY: 0.01
+
+OUTPUT:
+  DIR: ./experiments/mask2former_refuge
+
+SEED: 0
+DEVICE: cuda

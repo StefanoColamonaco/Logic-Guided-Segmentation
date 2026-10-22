@@ -1,0 +1,36 @@
+MODEL:
+  TYPE: vit_h
+  PATH: ./sam_weights/sam_vit_h_4b8939.pth
+  N_CLASSES: 21
+  PROMPT_TYPE: scribbles
+  NUM_PROMPT_POINTS: 10
+
+DATASET:
+  NAME: pascal_voc
+  PATH: ./data/pascal_voc_2012
+
+DEVICE: cuda
+
+TRAIN_SETUP:
+  EXPERIMENTS_DIR: ./experiments/pascal_scribbles
+  LEARNING_RATE: 0.0001
+  WEIGHT_DECAY: 0.0
+  BATCH_SIZE: 4
+  GRAD_ACCUM_STEPS: 4
+  EPOCHS: 30
+  VALID_EVERY: 1
+  SHOW_PRED: False
+  SEED: 0
+  CONSTRAINTS:
+    - scribbles
+    - neighbours
+    - filling
+    - superpixel_border
+
+TEST_SETUP:
+  SPLIT: train
+  BATCH_SIZE: 1
+
+PREDICT:
+  SPLIT: train
+  OUTPUT_DIR: ./predictions/pascal_scribbles_train

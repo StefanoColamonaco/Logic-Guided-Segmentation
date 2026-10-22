@@ -1,0 +1,24 @@
+MODEL:
+  N_CLASSES: 21
+
+DATASET:
+  ROOT: ./data/pascal_voc_2012
+  SPLIT: train
+  MASK_ROOT: ./predictions/pascal_train
+  VAL:
+    MASK_ROOT: ./data/pascal_voc_2012/segmentations
+
+TRAIN:
+  BATCH_SIZE: 10
+  EPOCHS: 20
+  LR: 0.00025
+  BACKBONE_LR_MULT: 0.5
+  MOMENTUM: 0.9
+  WEIGHT_DECAY: 0.0005
+  VAL_SPLIT_RATIO: 0.1
+
+OUTPUT:
+  DIR: ./experiments/deeplabv2_pascal
+
+SEED: 0
+DEVICE: cuda

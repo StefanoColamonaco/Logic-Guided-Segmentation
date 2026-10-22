@@ -1,0 +1,27 @@
+[project]
+name = "logic-guided-segmentation"
+version = "1.0.0"
+description = "Weakly Supervised Segmentation as Semantic-Based Regularization (WACV 2027)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "scikit-image",
+    "segment-anything",
+    "tensorboard",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "transformers",
+]
+
+[project.optional-dependencies]
+crf = ["pydensecrf"]
+
+[tool.uv.sources]
+segment-anything = { git = "https://github.com/facebookresearch/segment-anything.git" }
+pydensecrf = { git = "https://github.com/lucasb-eyer/pydensecrf.git" }

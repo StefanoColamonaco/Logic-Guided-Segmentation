@@ -1,0 +1,11 @@
+matplotlib
+numpy
+pillow
+pyyaml
+scikit-image
+segment-anything @ git+https://github.com/facebookresearch/segment-anything.git
+tensorboard
+torch
+torchvision
+tqdm
+transformers

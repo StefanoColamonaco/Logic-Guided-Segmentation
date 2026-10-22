@@ -1,0 +1,25 @@
+MODEL:
+  NAME: facebook/mask2former-swin-large-coco-instance
+  N_CLASSES: 21
+
+DATASET:
+  NAME: pascal_voc
+  ROOT: ./data/pascal_voc_2012
+  SPLIT: train
+  MASK_ROOT: ./predictions/pascal_train
+  VAL:
+    MASK_ROOT: ./data/pascal_voc_2012/segmentations
+
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 20
+  LR: 0.0001
+  BACKBONE_LR_MULT: 0.1
+  WEIGHT_DECAY: 0.0
+  VAL_SPLIT_RATIO: 0.1
+
+OUTPUT:
+  DIR: ./experiments/mask2former_pascal
+
+SEED: 0
+DEVICE: cuda

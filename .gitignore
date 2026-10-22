@@ -1,0 +1,17 @@
+# Data, weights and outputs
+data/
+sam_weights/
+experiments/
+predictions/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
